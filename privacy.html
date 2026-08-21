@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一解五子棋 — 隐私政策</title>
+<title>一解五子棋 — 隐私政策 / OneSolve Gomoku — Privacy Policy</title>
 <style>
   :root { color-scheme: light dark; }
   body {
@@ -13,20 +13,36 @@
   }
   @media (prefers-color-scheme: dark) { body { color: #f2f2f7; background: #000; } a { color: #64d2ff; } }
   h1 { font-size: 28px; margin: 0 0 4px; }
-  .sub { color: #8e8e93; margin: 0 0 36px; }
+  .sub { color: #8e8e93; margin: 0 0 28px; }
   h2 { font-size: 19px; margin: 36px 0 10px; }
   ul { padding-left: 22px; }
   a { color: #007aff; }
-  hr { border: 0; border-top: 1px solid #8e8e9340; margin: 40px 0; }
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid #8e8e9340; color: #8e8e93; font-size: 14px; }
-  .en { color: #6e6e73; }
-  @media (prefers-color-scheme: dark) { .en { color: #aeaeb2; } }
+
+  /* 语言切换。两份正文都在页面里,靠 body 上的 data-lang 决定显示哪一份 ——
+     不跳转、不请求,也就没有「切过去 404」这种事。 */
+  .langbar { display: flex; gap: 8px; margin: 0 0 32px; }
+  .langbar button {
+    font: inherit; font-size: 14px; padding: 6px 16px; cursor: pointer;
+    border: 1px solid #8e8e9355; border-radius: 999px;
+    background: transparent; color: inherit;
+  }
+  .langbar button[aria-pressed="true"] { background: #007aff; border-color: #007aff; color: #fff; }
+  body[data-lang="zh"] [lang="en"], body[data-lang="en"] [lang="zh-CN"] { display: none; }
 </style>
 </head>
-<body>
+<body data-lang="zh">
+
+<div class="langbar">
+  <button type="button" data-set="zh" aria-pressed="true">中文</button>
+  <button type="button" data-set="en" aria-pressed="false">English</button>
+</div>
+
+<!-- ══════════════════════════ 中文 ══════════════════════════ -->
+<section lang="zh-CN">
 
 <h1>隐私政策</h1>
-<p class="sub">一解五子棋 · 最后更新：2026 年 8 月 13 日</p>
+<p class="sub">一解五子棋 · 最后更新：2026 年 8 月 21 日</p>
 
 <h2>简而言之</h2>
 <p><strong>一解五子棋不收集任何数据。</strong>App 完全在你的设备上离线运行，不需要注册或登录，也不会向任何服务器发送数据。</p>
@@ -70,20 +86,85 @@
 <h2>联系我们</h2>
 <p>如对本隐私政策有任何疑问，请联系：<a href="mailto:3392236373@qq.com">3392236373@qq.com</a></p>
 
-<hr>
+</section>
 
-<h2 class="en">Privacy Policy (English)</h2>
-<p class="en"><strong>Yijie Gomoku collects no data.</strong> The app runs entirely offline on your device. It requires no account or sign-in, contains no analytics, advertising, or third-party tracking SDKs, and never transmits any information to any server. Games, records, and preferences are stored only on your device and are removed when you delete the app.</p>
-<p class="en"><strong>Screen recording.</strong> The "AI Coach" feature reads the board from your screen using the system screen-recording API. Recording starts only when you explicitly select this app in the system broadcast picker and tap "Start Broadcast". Frames are analysed entirely on-device, are never uploaded or saved, and are discarded immediately after each board is read.</p>
-<p class="en"><strong>Purchases.</strong> "AI Coach" is a one-time, non-consumable in-app purchase. Payment is handled by Apple; we never see your payment method, billing address, or Apple Account details. Entitlement is verified locally from Apple's signed receipt — we operate no server and no user accounts. The free-trial start time is written to your own iCloud key-value store so the trial carries across your devices; we cannot read it.</p>
-<p class="en"><strong>Local network play.</strong> Peer-to-peer play uses Apple's MultipeerConnectivity between two nearby devices. Only move coordinates, rule settings, and the nickname you type are exchanged. Nothing passes through a server and nothing reaches us.</p>
-<p class="en">Questions: <a href="mailto:3392236373@qq.com">3392236373@qq.com</a></p>
+<!-- ══════════════════════════ English ══════════════════════════ -->
+<section lang="en">
 
-<hr>
+<h1>Privacy Policy</h1>
+<p class="sub">OneSolve Gomoku · Last updated: 21 August 2026</p>
+
+<h2>In short</h2>
+<p><strong>OneSolve Gomoku collects no data.</strong> The app runs entirely offline on your device. It needs no account and no sign-in, and it sends nothing to any server.</p>
+
+<h2>What we collect</h2>
+<p>Nothing. This app does not collect, store, or transmit any personal information or usage data — including, but not limited to: name, email, phone number, location, device identifiers, game records, usage statistics, and crash logs.</p>
+
+<h2>How data is handled</h2>
+<ul>
+  <li>The gomoku engine does all of its computation on your device. It does not need a network connection.</li>
+  <li>Your games, records, and preferences are stored only on your device and never leave it.</li>
+  <li>Deleting the app removes all of this local data.</li>
+</ul>
+
+<h2>Screen recording, and the “AI Coach” feature</h2>
+<p>“AI Coach” reads the board from your screen using the system screen-recording API. A few things about that deserve to be stated plainly:</p>
+<ul>
+  <li><strong>Recording only ever starts because you start it.</strong> You have to pick this app in the system broadcast picker and tap “Start Broadcast”. There is no silent background recording. While it runs, iOS shows its red recording indicator the whole time.</li>
+  <li><strong>Frames never leave your device.</strong> Board recognition happens entirely on your device — nothing is uploaded, no network is used, and no server is involved.</li>
+  <li><strong>Frames are never saved.</strong> Each frame is used only to read the current position and is discarded immediately. The app writes no recording to a file or to your photo library.</li>
+  <li>What the recognition produces — the positions of the black and white stones — likewise stays in device memory, and is used only to compute a suggested move.</li>
+</ul>
+
+<h2>Purchases</h2>
+<p>“AI Coach” is the only paid item in the app, and it is a one-time purchase, not a subscription. It goes through Apple’s in-app purchase. Payment is handled by Apple; we never see and cannot see your payment method, billing address, or Apple Account details.</p>
+<p>We run no server and no account system. Whether you own the feature is determined on your device from the signed receipt Apple provides.</p>
+<p>The start time of the free trial is written to your own iCloud key-value store, so the trial carries over if you switch devices. That record lives in your iCloud account; we cannot read it.</p>
+
+<h2>Local network play</h2>
+<p>Local network play uses Apple’s MultipeerConnectivity to talk directly between two devices, without any server in between. The only things exchanged are move coordinates, rule settings, and the nickname you typed. That data never leaves the two devices, and it never reaches us.</p>
+
+<h2>Third parties</h2>
+<p>This app contains no third-party analytics, advertising networks, or data-collection SDKs. The gomoku engine is our own pure-Swift implementation, with no third-party dependencies and no model weight files.</p>
+
+<h2>Children’s privacy</h2>
+<p>Because the app collects no data at all, and contains no content or advertising directed at children, no children’s personal information is collected or used.</p>
+
+<h2>Changes to this policy</h2>
+<p>If a future version introduces a feature that collects data, we will update this policy on this page and say so clearly in the app.</p>
+
+<h2>Contact</h2>
+<p>Questions about this privacy policy: <a href="mailto:3392236373@qq.com">3392236373@qq.com</a></p>
+
+</section>
 
 <footer>
-  © 2026 Suzhou Vector Sixteen Information Technology Co., Ltd. · <a href="index.html">技术支持</a>
+  © 2026 Suzhou Vector Sixteen Information Technology Co., Ltd. ·
+  <a href="./">技术支持 / Support</a>
 </footer>
+
+<script>
+  // 默认跟浏览器语言走:中文用户看中文,其余看英文。选过之后记住。
+  // 没有 localStorage 也不会坏 —— 隐私页在无痕模式下打开是常事。
+  (function () {
+    var body = document.body;
+    var buttons = document.querySelectorAll('.langbar button');
+    function apply(lang) {
+      body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.set === lang));
+      });
+      try { localStorage.setItem('privacy-lang', lang); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('privacy-lang'); } catch (e) {}
+    apply(saved || (/^zh\b/i.test(navigator.language || '') ? 'zh' : 'en'));
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.dataset.set); });
+    });
+  })();
+</script>
 
 </body>
 </html>
